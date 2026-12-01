@@ -276,9 +276,7 @@ def build(
             }
         )
     if len(unanswerable) < min_unanswerable:
-        raise SystemExit(
-            f"only {len(unanswerable)} hand unanswerables; need >= {min_unanswerable}"
-        )
+        raise SystemExit(f"only {len(unanswerable)} hand unanswerables; need >= {min_unanswerable}")
 
     # Coverage: every answerable gold must be in manifest
     synthetic = [r for r in answerable if str(r["gold_doc_id"]).startswith("auth0-url-")]

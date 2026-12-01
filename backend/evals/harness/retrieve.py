@@ -142,9 +142,7 @@ class HybridRetriever:
         chunk_ids = [cid for _doc, cid in doc_chunk]
         texts = self.store.get_chunk_texts(chunk_ids)
         # Passage id = gold_doc_id so CE scores map straight to documents.
-        passages = [
-            (doc_id, texts[cid]) for doc_id, cid in doc_chunk if cid in texts
-        ]
+        passages = [(doc_id, texts[cid]) for doc_id, cid in doc_chunk if cid in texts]
         hits = self.reranker.rerank(query, passages)
         docs = [(hit.chunk_id, hit.score) for hit in hits]
         return RetrieveResult(
